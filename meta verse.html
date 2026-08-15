@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meta Verse | The power of imagination</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --holo-yellow: #facc15;
+            --dark-bg: #0a0a0a;
+            --glass: rgba(250, 204, 21, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .holo-border {
+            border: 1px solid var(--holo-yellow);
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+        }
+
+        .yellow-glow {
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid var(--holo-yellow);
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .category-btn.active {
+            background-color: var(--holo-yellow);
+            color: black;
+            box-shadow: 0 0 20px var(--holo-yellow);
+        }
+
+        .wallpaper-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* fallback image shimmer */
+        .img-shimmer {
+            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-panel px-6 py-4 flex justify-between items-center border-b border-yellow-500/30">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-orbitron font-bold text-yellow-400 yellow-glow">META VERSE</h1>
+            <p class="text-xs tracking-widest text-yellow-500/70">BY SABEH FEKADU</p>
+        </div>
+        <div class="hidden md:block text-right">
+            <span class="text-sm text-yellow-200/50 uppercase tracking-tighter">10000+ Generated Wallpaper Assets</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative h-[40vh] flex items-center justify-center overflow-hidden border-b border-yellow-500/20">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-yellow-500/10 via-transparent to-transparent"></div>
+        <div class="text-center z-10 px-4">
+            <h2 class="text-4xl md:text-6xl font-orbitron font-extrabold mb-2">ULTRA IMAGE <span class="text-yellow-400">VISION</span></h2>
+            <p class="text-gray-400 max-w-md mx-auto">High-fidelity wallpapers generated in real-time for your digital sanctuary.</p>
+        </div>
+    </section>
+
+    <!-- Categories – only All, Cars, Tech, City, Space -->
+    <nav class="py-6 px-4 overflow-x-auto whitespace-nowrap flex gap-4 justify-start md:justify-center no-scrollbar">
+        <button onclick="changeCategory('all', this)" class="category-btn active px-6 py-2 rounded-full border border-yellow-500/50 font-bold uppercase transition-all">✨ All</button>
+        <button onclick="changeCategory('cars', this)" class="category-btn px-6 py-2 rounded-full border border-yellow-500/50 font-bold uppercase transition-all">🏎️ Cars</button>
+        <button onclick="changeCategory('tech', this)" class="category-btn px-6 py-2 rounded-full border border-yellow-500/50 font-bold uppercase transition-all">💻 Tech</button>
+        <button onclick="changeCategory('city', this)" class="category-btn px-6 py-2 rounded-full border border-yellow-500/50 font-bold uppercase transition-all">🌆 City</button>
+        <button onclick="changeCategory('space', this)" class="category-btn px-6 py-2 rounded-full border border-yellow-500/50 font-bold uppercase transition-all">🚀 Space</button>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="max-w-xl mx-auto px-6 mb-8">
+        <div class="relative">
+            <input id="search-input" type="text" placeholder="Search custom theme (e.g., 'classic cars', 'moon', 'tower')..." class="w-full bg-black/50 border border-yellow-500/30 rounded-lg py-3 px-4 focus:outline-none focus:border-yellow-400 text-yellow-100" />
+            <button onclick="searchCustom()" class="absolute right-2 top-2 bg-yellow-400 text-black px-4 py-1 rounded font-bold hover:bg-yellow-300">GO</button>
+        </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <main class="container mx-auto px-4 pb-20">
+        <div id="wallpaper-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading-area" class="flex flex-col items-center justify-center py-20 hidden">
+            <span class="loader mb-4"></span>
+            <p class="text-yellow-400 font-orbitron animate-pulse">GENERATING FROM THE METAVERSE...</p>
+        </div>
+
+        <!-- Load More -->
+        <div class="mt-12 text-center">
+            <button id="load-more-btn" onclick="loadWallpapers()" class="holo-border bg-transparent text-yellow-400 px-10 py-3 font-bold font-orbitron hover:bg-yellow-400 hover:text-black transition-all">LOAD MORE ASSETS</button>
+        </div>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 z-[100] bg-black/95 hidden flex-col items-center justify-center p-4">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-yellow-400 text-4xl">&times;</button>
+        <img id="modal-img" src="" alt="Preview" class="max-h-[80vh] max-w-full rounded-lg shadow-2xl border-2 border-yellow-500/50" />
+        <div class="mt-6 flex gap-4">
+            <button id="download-btn" class="bg-yellow-400 text-black px-8 py-3 font-bold rounded-full hover:shadow-[0_0_20px_#facc15]">DOWNLOAD HD</button>
+            <button onclick="closeModal()" class="border border-yellow-500 text-yellow-500 px-8 py-3 font-bold rounded-full">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 border-t border-yellow-500/20 text-center">
+        <p class="text-yellow-500/50 mb-2">Designed for the Wallpaper Enthusiast</p>
+        <p class="font-orbitron font-bold text-yellow-400 uppercase tracking-[0.3em]">Sabeh Fekadu &copy; 2025</p>
+    </footer>
+
+    <script>
+        // ─── CONFIG ────────────────────────────────────────────────────────────────
+        const MAX_IMAGES = 10000;
+        let currentCategory = 'all';
+        let isGenerating = false;
+        let totalImagesLoaded = 0;
+        let usedSeeds = new Set();
+
+        // ─── CATEGORY → IMAGE SOURCE ──────────────────────────────────────────────
+        const categorySources = {
+            'all': {
+                type: 'mix',
+                sources: ['cars', 'tech', 'city', 'space']
+            },
+            'cars': {
+                type: 'loremflickr',
+                tags: ['car', 'vehicle', 'auto', 'sportscar', 'classiccar']
+            },
+            'tech': {
+                type: 'loremflickr',
+                tags: ['technology', 'tech', 'computer', 'robot', 'digital']
+            },
+            'city': {
+                type: 'loremflickr',
+                tags: ['city', 'urban', 'skyline', 'downtown', 'metropolis']
+            },
+            'space': {
+                type: 'loremflickr',
+                tags: ['space', 'universe', 'galaxy', 'stars', 'nebula']
+            }
+        };
+
+        let customSearchTerm = null;
+
+        // ─── HELPERS ──────────────────────────────────────────────────────────────
+        function getUniqueSeed() {
+            let seed;
+            let attempts = 0;
+            do {
+                seed = Math.floor(Math.random() * 9999999) + 1;
+                attempts++;
+            } while (usedSeeds.has(seed) && attempts < 500);
+            usedSeeds.add(seed);
+            return seed;
+        }
+
+        // ─── FETCH WITH TIMEOUT & RETRY ──────────────────────────────────────────
+        async function fetchWithTimeout(url, timeoutMs = 4000) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const resp = await fetch(url, { signal: controller.signal, mode: 'cors' });
+                clearTimeout(timeout);
+                return resp;
+            } catch (err) {
+                clearTimeout(timeout);
+                return null;
+            }
+        }
+
+        // ─── GENERATE A SINGLE WALLPAPER URL ────────────────────────────────────
+        async function generateWallpaper(category) {
+            const loadingArea = document.getElementById('loading-area');
+            loadingArea.classList.remove('hidden');
+
+            const activeCategory = customSearchTerm ? 'custom' : category;
+            const searchTerm = customSearchTerm || category;
+
+            try {
+                let imageUrl = null;
+
+                // ── CUSTOM SEARCH (uses loremflickr with the search term) ──
+                if (activeCategory === 'custom') {
+                    const tag = encodeURIComponent(searchTerm.toLowerCase().replace(/\s+/g, ''));
+                    const seed = getUniqueSeed();
+                    const url = `https://loremflickr.com/400/700/${tag}?random=${seed}`;
+                    const resp = await fetchWithTimeout(url);
+                    if (resp && resp.ok) {
+                        imageUrl = url;
+                        totalImagesLoaded++;
+                        return imageUrl;
+                    }
+                    // fallback: picsum with custom seed
+                    const fallbackSeed = getUniqueSeed();
+                    imageUrl = `https://picsum.photos/seed/custom-${fallbackSeed}/400/700`;
+                    totalImagesLoaded++;
+                    return imageUrl;
+                }
+
+                // ── MIX (all) ──
+                if (activeCategory === 'all') {
+                    const mixSources = categorySources.all.sources;
+                    const pick = mixSources[Math.floor(Math.random() * mixSources.length)];
+                    return await generateWallpaper(pick);
+                }
+
+                // ── LOREMFLICKR with multiple tag fallbacks ──
+                const config = categorySources[activeCategory];
+                if (config && config.type === 'loremflickr') {
+                    const tags = config.tags;
+                    // shuffle tags to try different ones
+                    const shuffled = [...tags].sort(() => Math.random() - 0.5);
+                    for (const tag of shuffled) {
+                        const seed = getUniqueSeed();
+                        const url = `https://loremflickr.com/400/700/${tag}?random=${seed}`;
+                        const resp = await fetchWithTimeout(url);
+                        if (resp && resp.ok) {
+                            imageUrl = url;
+                            totalImagesLoaded++;
+                            return imageUrl;
+                        }
+                    }
+                    // if all loremflickr attempts fail → picsum fallback
+                    const fallbackSeed = getUniqueSeed();
+                    imageUrl = `https://picsum.photos/seed/${activeCategory}-${fallbackSeed}/400/700`;
+                    totalImagesLoaded++;
+                    return imageUrl;
+                }
+
+                // ── ULTIMATE FALLBACK ──
+                const ultimateSeed = getUniqueSeed();
+                imageUrl = `https://picsum.photos/seed/fallback-${ultimateSeed}/400/700`;
+                totalImagesLoaded++;
+                return imageUrl;
+
+            } catch (error) {
+                console.error('Image generation error:', error);
+                const seed = getUniqueSeed();
+                totalImagesLoaded++;
+                return `https://picsum.photos/seed/emergency-${seed}/400/700`;
+            } finally {
+                loadingArea.classList.add('hidden');
+            }
+        }
+
+        // ─── LOAD WALLPAPERS (BATCH) ────────────────────────────────────────────
+        async function loadWallpapers(isNewCategory = false) {
+            if (isGenerating) return;
+            if (totalImagesLoaded >= MAX_IMAGES) {
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                loadMoreBtn.textContent = '🎉 ALL 10000+ ASSETS LOADED';
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            isGenerating = true;
+
+            const grid = document.getElementById('wallpaper-grid');
+            if (isNewCategory) {
+                grid.innerHTML = '';
+                totalImagesLoaded = 0;
+                usedSeeds.clear();
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                loadMoreBtn.textContent = 'LOAD MORE ASSETS';
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            const batchSize = 6;
+            const remainingSlots = MAX_IMAGES - totalImagesLoaded;
+            const imagesToLoad = Math.min(batchSize, remainingSlots);
+
+            const promises = [];
+            for (let i = 0; i < imagesToLoad; i++) {
+                promises.push(generateWallpaper(currentCategory));
+            }
+
+            const urls = await Promise.all(promises);
+
+            for (const url of urls) {
+                if (url) {
+                    const card = createCard(url);
+                    grid.appendChild(card);
+                }
+            }
+
+            if (totalImagesLoaded >= MAX_IMAGES) {
+                const loadMoreBtn = document.getElementById('load-more-btn');
+                loadMoreBtn.textContent = '🎉 ALL 10000+ ASSETS LOADED';
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+
+            isGenerating = false;
+        }
+
+        // ─── CREATE A WALLPAPER CARD ────────────────────────────────────────────
+        function createCard(url) {
+            const div = document.createElement('div');
+            div.className =
+                'wallpaper-card relative group cursor-pointer overflow-hidden rounded-xl border border-yellow-500/20 glass-panel';
+            div.innerHTML = `
+                <div class="aspect-[9/16] overflow-hidden bg-[#1a1a1a]">
+                    <img src="${url}" alt="Wallpaper" class="w-full h-full object-cover transition-transform duration-700" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-yellow-400/30 font-orbitron text-sm\\'>✦ LOAD FAILED</div>'">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                    <button class="w-full bg-yellow-400 text-black py-2 font-bold rounded-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">VIEW ASSET</button>
+                </div>
+            `;
+            div.onclick = () => openModal(url);
+            return div;
+        }
+
+        // ─── MODAL ─────────────────────────────────────────────────────────────────
+        function openModal(url) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = url;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('download-btn').onclick = () => {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `MetaVerse_${Date.now()}.jpg`;
+                link.click();
+            };
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ─── CATEGORY CHANGE ─────────────────────────────────────────────────────
+        function changeCategory(cat, btn) {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            customSearchTerm = null;
+            document.getElementById('search-input').value = '';
+            currentCategory = cat;
+            loadWallpapers(true);
+        }
+
+        // ─── CUSTOM SEARCH ──────────────────────────────────────────────────────
+        function searchCustom() {
+            const query = document.getElementById('search-input').value.trim();
+            if (query === '') return;
+
+            customSearchTerm = query;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            currentCategory = 'custom';
+            loadWallpapers(true);
+        }
+
+        document.getElementById('search-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') searchCustom();
+        });
+
+        // ─── INIT ──────────────────────────────────────────────────────────────────
+        window.onload = () => {
+            loadWallpapers();
+        };
+    </script>
+</body>
+</html>
